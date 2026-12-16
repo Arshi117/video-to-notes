@@ -58,13 +58,35 @@ When the answer is private, ask one more question right away, still before any l
    curl -s -H "Cache-Control: no-cache" "https://<name>.pages.dev/?v=$RANDOM" | sha256sum
    ```
    The two hashes must match; retry the curl a few times over a minute while the CDN catches up. A private site also serves a `robots.txt` that disallows everything.
+8. **Record the site** in the register: § Site register.
+
+## Site register
+
+`local/sites.md` (in the skill folder) is the owner's one table of every notes site, so no address or password is lost. It holds plaintext passwords, so it stays private:
+
+1. **Check it is private first.** If the skill folder is a git repository, run `git check-ignore -q local/sites.md` there; if it is not ignored, do not write the file: tell the owner to add `local/` to `.gitignore`. Create `local/` when it does not exist.
+2. **Add or update one row** per site (match on the address; update the row instead of adding a second one). Create the file with this header when it does not exist:
+   ```markdown
+   # Notes sites
+
+   Private: never share, commit or upload this file.
+
+   | 系列 | 网站 | 密码 | 网站文件夹 | 最后更新 |
+   |---|---|---|---|---|
+   ```
+   - 密码: the site's password, read from `build/password.txt` by a script that writes it into the file without printing it; `public` for a public site.
+   - 网站文件夹: the absolute path of the site folder; add `（临时文件夹，会话删除后会消失）` when it is a temporary session folder.
+   - 最后更新: today's date (`YYYY-MM-DD`).
+3. **Keep it out of everything else**: never print its passwords in chat or logs, never copy the file or its rows into the notes, the site, a commit, an issue or any other file. The report names its path only.
+
+When a site's password or visibility changes (§ Later changes), update its row too.
 
 ### Later changes
 
 - Add a video to an existing site: write `lessons/<id>.md`, add its entry to `lessons.json` with Python's `json` module, then build and deploy (steps 4 and 7).
 - Edit a lesson: change `lessons/<id>.md`, then build and deploy (steps 4 and 7).
-- Change the password: rewrite `build/password.txt`, then build and deploy. The old password stops working, and devices that remembered it ask again.
-- Public ↔ private: set `"visibility"` in `site.json` (add `build/password.txt` when going private), then build and deploy.
+- Change the password: rewrite `build/password.txt`, then build and deploy, and update the site's row in `local/sites.md`. The old password stops working, and devices that remembered it ask again.
+- Public ↔ private: set `"visibility"` in `site.json` (add `build/password.txt` when going private), then build and deploy, and update the site's row in `local/sites.md`.
 - Title, line under it, search hint: `site.json`.
 
 ## Never

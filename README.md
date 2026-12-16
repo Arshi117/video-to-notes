@@ -80,6 +80,7 @@ Put anything that only applies to your machine in a `local/` folder inside the s
 
 - `local/local.md`: series that already have a site of their own (where it is, how to name lessons, how to deploy), your own output folders, other house rules. The skill reads it first; for anything it does not mention, the defaults apply.
 - `local/corrections.json`: your growing list of words Whisper mishears. The skill starts from it and adds new ones.
+- `local/sites.md`: created by the skill. One table of every notes site you published, with its address, password (`public` for a public site) and site folder. It holds plaintext passwords, so it stays on your machine: the skill checks that git ignores it, never shows the passwords in chat and never copies them anywhere else.
 
 Without a `local/` folder the skill simply uses its defaults.
 

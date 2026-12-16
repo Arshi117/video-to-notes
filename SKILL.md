@@ -23,6 +23,7 @@ The owner's own setup lives in `local/` inside this skill folder, which git igno
 
 - `local/local.md`: read it first when it exists. It can name series that already have a site of their own (where it lives, its project name, its `lessons.json` rules), output folders and file names for a series, and any other house rules. For a series it covers, its instructions replace the matching defaults in this skill and its references; everything it does not mention follows the defaults.
 - `local/corrections.json`: the owner's own misheard-terms list (same format as `references/corrections.json`); start from it instead of the example when it exists, and add the new terms you confirm to it at the end.
+- `local/sites.md`: the owner's private register of every notes site and its password. Step 9 updates it (publish.md § Site register).
 
 No `local/` folder: run everything with the defaults. Never copy anything from `local/` into the shared files, a commit or the notes.
 
@@ -47,8 +48,8 @@ Keep a task list with these steps. Each step's details are in the reference name
    Check every new video with `ffprobe`: video and audio present (plus a `zho` subtitle stream for 软字幕), same duration as the original. → [references/pipeline.md](references/pipeline.md)
 7. **Write the notes** straight into the site's `lessons/<id>.md` (scaffold a new site first, publish.md § New site, steps 1–3), in chunks of about 30 minutes, re-reading that stretch of the transcript before each chunk, in the format of [references/notes-format.md](references/notes-format.md). Then the closing summary and appendices.
 8. **Check the notes**: code fences balanced, every section heading carries its time range, no student names, cross-references (§N) point at the right sections, the last line is the one-line summary and matches `summary` in `lessons.json`.
-9. **Publish.** Build, look once on localhost, deploy only `dist`, and compare the live page's hash with the build. → [references/publish.md](references/publish.md)
-10. **Report** in Chinese: the site address; where the subtitle files are; where the site folder and, for a private site, `build/password.txt` are; the commands to rebuild and redeploy after an edit; what the notes cover; and what was not checked.
+9. **Publish.** Build, look once on localhost, deploy only `dist`, compare the live page's hash with the build, then record the site in `local/sites.md`. → [references/publish.md](references/publish.md)
+10. **Report** in Chinese: the site address; where the subtitle files are; where the site folder is, and that the password is in `local/sites.md` (give the path, not the password); the commands to rebuild and redeploy after an edit; what the notes cover; and what was not checked.
 
 ## Rules
 
@@ -56,5 +57,5 @@ Keep a task list with these steps. Each step's details are in the reference name
 - **Nothing skipped.** Read every sheet even when the screen looks static: a slide that stays up for ten minutes is still read once, and a quick flip through slides still gets logged.
 - **Leave out**: political tangents, profanity, private remarks about students, and remarks that run down a group of people. Students' names, project names and account details seen on screen never appear: write 学员. Strong opinions stay, attributed to the speaker.
 - **Mark what is yours.** 🖥️ and 🎙️ blocks hold only what was shown or said. Background knowledge, corrections, worked answers and templates you add go in 🔍 blocks or the appendices, so a reader always knows which is the speaker's.
-- **Publishing**: deploy only the built `dist` folder (a site folder holds the plaintext lessons and the password); never type a site password into the live site; `--force` only when creating a Pages project, never on deploy.
+- **Publishing**: deploy only the built `dist` folder (a site folder holds the plaintext lessons and the password); never type a site password into the live site; passwords are written only to `build/password.txt` and `local/sites.md`, never into chat, the notes, a commit or any shared file; `--force` only when creating a Pages project, never on deploy.
 - **Windows**: `python -I` ignores `PYTHONIOENCODING`, so your own scripts that print Chinese call `sys.stdout.reconfigure(encoding="utf-8")`. The Bash tool's working directory resets after each call, so start each command with `cd` or use absolute paths.
