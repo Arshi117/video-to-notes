@@ -50,7 +50,7 @@ Keep a task list with these steps. Each step's details are in the reference name
    Check every new video with `ffprobe`: video and audio present (plus a `zho` subtitle stream for 软字幕), same duration as the original. → [references/pipeline.md](references/pipeline.md)
 7. **Write the notes** straight into the site's `lessons/<id>.md` (scaffold a new site first, publish.md § New site, steps 1–3), in chunks of about 30 minutes, re-reading that stretch of the transcript before each chunk, in the format of [references/notes-format.md](references/notes-format.md). Then the closing summary and appendices.
 8. **Check the notes**: code fences balanced, every section heading carries its time range, no student names, cross-references (§N) point at the right sections, the last line is the one-line summary and matches `summary` in `lessons.json`.
-9. **Publish.** Build, look once on localhost, deploy only `dist`, compare the live page's hash with the build, then record the site in `local/sites.md`. → [references/publish.md](references/publish.md)
+9. **Publish.** Build, check the layout on localhost (short window and phone), deploy only `dist`, compare the live page's hash with the build, then record the site in `local/sites.md`. → [references/publish.md](references/publish.md)
 10. **Report** in Chinese: the site address; where the subtitle files are; where the site folder is, and that the password is in `local/sites.md` (give the path, not the password); the commands to rebuild and redeploy after an edit; what the notes cover; and what was not checked.
 
 ## Rules

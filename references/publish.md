@@ -56,7 +56,13 @@ When the answer is private, ask one more question right away, still before any l
    - `subtitle`: 3–5 key terms of the episode joined by ` · `.
    - `duration` from ffprobe (`m:ss` or `h:mm:ss`). Add `date` (`YYYY-MM-DD`) only when the recording has a real date, such as a lesson.
 4. **Build** from `$D`: `node build/build.mjs`. It stops with an error if a placeholder is unfilled, if the password does not decrypt what it just sealed, or if any lesson text appears in the clear in a private page.
-5. **Look once on localhost** (skip this step when no browser preview tool is available). The preview pane shows a local file as a `data:` snapshot, where the browser has no `crypto.subtle`, so a private page's gate can never unlock there. Serve `dist` with `python -I -m http.server <port> --bind 127.0.0.1 --directory "$D/dist"` through a `.claude/launch.json` entry and `preview_start`. For a public site, click two episodes. For a private one, the build's round trip has already proved the password, so seeing the gate is enough. Stop the server afterwards.
+5. **Look at the layout on localhost** (skip this step when no browser preview tool is available). This is the only check of how the page looks: the build checks the content, not the layout, and a private page's gate hides the layout entirely.
+   - Build an unencrypted preview into the scratchpad, never into the site folder: `node build/build.mjs --preview "$S/site-preview"`. The preview pane shows a local file as a `data:` snapshot where scripts cannot fetch, so serve that folder with `python -I -m http.server <port> --bind 127.0.0.1 --directory "$S/site-preview"` through a `.claude/launch.json` entry and `preview_start`.
+   - Check, and fix the page before deploying if any fails:
+     - **Short window** (`resize_window` 1300×480): scroll with the mouse over the lesson list on the left until the last lesson is fully visible. A sticky column that cannot scroll hides every lesson below the window, which is easy to miss in a tall window with few lessons. Do the same over the 本课知识点 list on the right.
+     - **Phone** (`resize_window` preset mobile): the lessons sit in a row of tabs that scrolls sideways, and the 本课知识点 button opens the list.
+     - **Content**: click two lessons; headings, tables and code blocks render.
+   - Afterwards reset the size (preset desktop), stop the server, and delete `$S/site-preview`: it holds the lessons unencrypted.
 6. **Create the Pages project, once.** Needs a Cloudflare account and a one-time `npx wrangler@4 login` by the owner; if wrangler is not logged in, stop and ask the owner to run it.
    ```bash
    export WRANGLER_HIDE_BANNER=true
@@ -102,6 +108,7 @@ When a site's password or visibility changes (§ Later changes), update its row 
 - Change the password: rewrite `build/password.txt`, then build and deploy, and update the site's row in `local/sites.md`. The old password stops working, and devices that remembered it ask again.
 - Public ↔ private: set `"visibility"` in `site.json` (add `build/password.txt` when going private), then build and deploy, and update the site's row in `local/sites.md`.
 - Title, line under it, search hint: `site.json`.
+- **A fix to the site template** (`assets/site/index.html` or `assets/site/build/build.mjs`) does not reach sites already made: each site folder has its own copy of both. After changing the template, list every site in `local/sites.md`, tell the owner which ones still have the old copy, and with their yes copy the changed file into each site folder (only those two files: never `site.json`, `lessons*` or `build/password.txt`), then for each run step 5 on one site and steps 4 and 7 on all. A site whose folder is missing is reported, not rebuilt.
 
 ## Never
 

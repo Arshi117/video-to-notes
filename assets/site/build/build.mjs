@@ -1,10 +1,12 @@
 // Builds dist/index.html: the notes site as one self-contained page.
 // Private sites (site.json "visibility": "private") get every lesson AES-GCM encrypted with a key
 // derived (PBKDF2-SHA256) from build/password.txt, behind a password gate; public sites embed them as is.
-// Usage:  node build/build.mjs        (run from the site folder)
+// Usage:  node build/build.mjs                    (run from the site folder)
+//         node build/build.mjs --preview <dir>     an unencrypted copy in <dir>, to check the layout on localhost;
+//                                                  <dir> must be outside the site folder, and is never deployed
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -13,7 +15,14 @@ const dist = join(root, 'dist');
 const ITER = 250000;
 
 const site = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'));
-const priv = site.visibility !== 'public';
+const pi = process.argv.indexOf('--preview');
+const preview = pi > 0 ? resolve(process.argv[pi + 1] || '') : null;
+if (preview !== null) {
+  if (!process.argv[pi + 1]) throw new Error('--preview needs a folder');
+  const r = resolve(root) + sep;
+  if ((preview + sep).toLowerCase().startsWith(r.toLowerCase())) throw new Error('--preview folder must be outside the site folder, so it is never deployed');
+}
+const priv = site.visibility !== 'public' && preview === null;
 const password = priv ? readFileSync(join(here, 'password.txt'), 'utf8').trim() : '';
 if (priv && !password) throw new Error('private site: build/password.txt is empty');
 
@@ -170,6 +179,12 @@ if (priv) {
   }
 }
 
+if (preview !== null) {
+  mkdirSync(preview, { recursive: true });
+  writeFileSync(join(preview, 'index.html'), doc);
+  console.log('preview built in', preview, '(unencrypted: serve it on 127.0.0.1 only, delete it afterwards)');
+  process.exit(0);
+}
 mkdirSync(dist, { recursive: true });
 writeFileSync(join(dist, 'index.html'), doc);
 const robots = join(dist, 'robots.txt');
