@@ -23,7 +23,8 @@ The owner's own setup lives in `local/` inside this skill folder, which git igno
 
 - `local/local.md`: read it first when it exists. It can name series that already have a site of their own (where it lives, its project name, its `lessons.json` rules), output folders and file names for a series, and any other house rules. For a series it covers, its instructions replace the matching defaults in this skill and its references; everything it does not mention follows the defaults.
 - `local/corrections.json`: the owner's own misheard-terms list (same format as `references/corrections.json`); start from it instead of the example when it exists, and add the new terms you confirm to it at the end.
-- `local/sites.md`: the owner's private register of every notes site and its password. Step 9 updates it (publish.md § Site register).
+- `local/sites.md`: the owner's private register of every notes site, its keywords and its password. Step 1 uses it to recognise a series that already has a site; step 9 updates it (publish.md § Site register).
+- `local/sites/<project>/`: where new site folders go (publish.md § New site), so they survive the session and stay private.
 
 No `local/` folder: run everything with the defaults. Never copy anything from `local/` into the shared files, a commit or the notes.
 
@@ -33,7 +34,8 @@ Keep a task list with these steps. Each step's details are in the reference name
 
 1. **Probe, then ask once.** `ffprobe` each video: duration, streams, resolution. A recording that already has a subtitle stream: extract it (`-map 0:s:0`) and skip transcription. Then, before any long step starts, ask everything the owner needs to decide in one AskUserQuestion call, in Chinese, so the hours of work after it never stop to wait. Skip any question the owner already answered in the request.
    - **Subtitled video.** No subtitle stream: "要不要输出带中文字幕的新视频？" Options: 软字幕（推荐，可开关，几分钟，画质不变）/ 硬字幕（烧进画面，任何播放器都显示，要重新编码，4K 约需数小时）/ 都要 / 不要，只要笔记和 .srt. Already has subtitles: "视频已有字幕，要不要再输出一个用修正后字幕的新视频？" Options: 不要（推荐）/ 软字幕 / 硬字幕.
-   - **The website**, only when the series has no site yet: the site name and 公开/私密, and right after that the password when the answer is 私密. The questions, suggested names and the weak-password warning are in [references/publish.md](references/publish.md).
+   - **Series match.** First look for an existing site of this series (publish.md § Find the series' site). When one matches, ask: "这个视频看起来属于「<系列>」，已有网站 <address>，要整理进这个网站吗？" Options: 加到已有网站（推荐）/ 新建一个网站. Never add to an existing site without this answer.
+   - **The website**, only when no site matched or the owner chose 新建一个网站 (then ask right after, still before any long step): the site name and 公开/私密, and right after that the password when the answer is 私密. The questions, suggested names and the weak-password warning are in [references/publish.md](references/publish.md).
 
    Record the answers in the task list; steps 6 and 9 follow them.
 2. **Transcribe.** Extract 16 kHz mono audio and run `scripts/transcribe.py` (local Whisper, on the NVIDIA GPU when there is one, else on the CPU, which is several times slower; `--jobs` for several videos with one model load). Long runs go in the background. → [references/pipeline.md](references/pipeline.md)

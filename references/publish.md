@@ -4,7 +4,19 @@ The notes are delivered as a website, not as loose `.md` files or a claude.ai ar
 
 Each series (a course, a video series, a single talk) gets its own site, made from the skill's template (§ New site); a later video of the same series is added to that site (§ Later changes).
 
-To tell whether a series already has a site, first see whether `local/local.md` names one (follow its instructions for that site), then look for a folder with a `site.json` next to its videos (`<video dir>/*-site/site.json`).
+## Find the series' site
+
+Run this in step 1, before any question, for every new video:
+
+1. **Collect clues**: the video's file name, its folder name, and the title in its metadata (`ffprobe -show_entries format_tags=title`).
+2. **Compare** them with, in this order:
+   - the series in `local/local.md` (follow its instructions for a series it covers);
+   - the 系列 and 识别关键词 columns of `local/sites.md`;
+   - a folder with a `site.json` next to the videos (`<video dir>/*-site/site.json`), and its `title`.
+   A match is a series name or keyword that appears in the clues, allowing for small differences (spacing, 系列/第 N 集 suffixes, full-width punctuation). Judge it, do not just string-match: two different series can share a word.
+3. **Ask, never assume** (SKILL.md step 1, Series match). Several candidates: offer each as an option. No match: treat it as a new series.
+4. **The owner chose an existing site**: open its 网站文件夹 from `local/sites.md` and check it holds `site.json`, `lessons.json` and `build/password.txt` (private sites). Then skip the site questions and add the video as in § Later changes, using the next free lesson id and the previous lesson as the style model.
+5. **The site folder is missing** (moved, deleted, or a temporary folder that is gone): stop and tell the owner that the earlier lessons' source files are not there, so adding to the live site would replace it with only the new lesson. Ask where the folder is, or offer 新建一个网站; never deploy over the existing site without its earlier lessons.
 
 ## Questions for a new site
 
@@ -21,7 +33,7 @@ When the answer is private, ask one more question right away, still before any l
 
 ## New site
 
-`$K` is the skill folder, `$D` the site folder: `<folder holding the videos>/<project>-site/`.
+`$K` is the skill folder, `$D` the site folder: `$K/local/sites/<project>/`. Keeping it inside the git-ignored `local/` means it survives the session, is never uploaded, and step 1 can find it again. Before creating it, run the privacy check of § Site register step 1. Use another folder only when the owner names one.
 
 1. **Scaffold** (refuses a folder that already has a `site.json`):
    ```bash
@@ -71,9 +83,10 @@ When the answer is private, ask one more question right away, still before any l
 
    Private: never share, commit or upload this file.
 
-   | 系列 | 网站 | 密码 | 网站文件夹 | 最后更新 |
-   |---|---|---|---|---|
+   | 系列 | 识别关键词 | 网站 | 密码 | 网站文件夹 | 最后更新 |
+   |---|---|---|---|---|---|
    ```
+   - 识别关键词: 1–3 words from the videos' titles or folder that name the series (e.g. the series title, a short form, the speaker's series tag), separated by `、`. Step 1 matches new videos on them.
    - 密码: the site's password, read from `build/password.txt` by a script that writes it into the file without printing it; `public` for a public site.
    - 网站文件夹: the absolute path of the site folder; add `（临时文件夹，会话删除后会消失）` when it is a temporary session folder.
    - 最后更新: today's date (`YYYY-MM-DD`).
@@ -83,7 +96,7 @@ When a site's password or visibility changes (§ Later changes), update its row 
 
 ### Later changes
 
-- Add a video to an existing site: write `lessons/<id>.md`, add its entry to `lessons.json` with Python's `json` module, then build and deploy (steps 4 and 7).
+- Add a video to an existing site: write `lessons/<id>.md`, add its entry to `lessons.json` with Python's `json` module, then build and deploy (steps 4 and 7), and update the site's 最后更新 in `local/sites.md`.
 - Edit a lesson: change `lessons/<id>.md`, then build and deploy (steps 4 and 7).
 - Change the password: rewrite `build/password.txt`, then build and deploy, and update the site's row in `local/sites.md`. The old password stops working, and devices that remembered it ask again.
 - Public ↔ private: set `"visibility"` in `site.json` (add `build/password.txt` when going private), then build and deploy, and update the site's row in `local/sites.md`.
