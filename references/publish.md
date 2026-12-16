@@ -11,11 +11,11 @@ Run this in step 1, before any question, for every new video:
 1. **Collect clues**: the video's file name, its folder name, and the title in its metadata (`ffprobe -show_entries format_tags=title`).
 2. **Compare** them with, in this order:
    - the series in `local/local.md` (follow its instructions for a series it covers);
-   - the 系列 and 识别关键词 columns of `local/sites.md`;
+   - the 系列 column of `local/sites.md`;
    - a folder with a `site.json` next to the videos (`<video dir>/*-site/site.json`), and its `title`.
-   A match is a series name or keyword that appears in the clues, allowing for small differences (spacing, 系列/第 N 集 suffixes, full-width punctuation). Judge it, do not just string-match: two different series can share a word.
+   A match is a series name that appears in the clues, allowing for small differences (spacing, 系列/第 N 集 suffixes, full-width punctuation). Judge it, do not just string-match: two different series can share a word.
 3. **Ask, never assume** (SKILL.md step 1, Series match). Several candidates: offer each as an option. No match: treat it as a new series.
-4. **The owner chose an existing site**: open its 网站文件夹 from `local/sites.md` and check it holds `site.json`, `lessons.json` and `build/password.txt` (private sites). Then skip the site questions and add the video as in § Later changes, using the next free lesson id and the previous lesson as the style model.
+4. **The owner chose an existing site**: its folder is `$K/local/sites/<project>/`, where `<project>` comes from the 网站 address (unless `local/local.md` gives another folder for that series); check it holds `site.json`, `lessons.json` and `build/password.txt` (private sites). Then skip the site questions and add the video as in § Later changes, using the next free lesson id and the previous lesson as the style model.
 5. **The site folder is missing** (moved, deleted, or a temporary folder that is gone): stop and tell the owner that the earlier lessons' source files are not there, so adding to the live site would replace it with only the new lesson. Ask where the folder is, or offer 新建一个网站; never deploy over the existing site without its earlier lessons.
 
 ## Questions for a new site
@@ -83,20 +83,19 @@ When the answer is private, ask one more question right away, still before any l
 
    Private: never share, commit or upload this file.
 
-   | 系列 | 识别关键词 | 网站 | 密码 | 网站文件夹 | 最后更新 |
-   |---|---|---|---|---|---|
+   | 系列 | 网站 | 密码 |
+   |---|---|---|
    ```
-   - 识别关键词: 1–3 words from the videos' titles or folder that name the series (e.g. the series title, a short form, the speaker's series tag), separated by `、`. Step 1 matches new videos on them.
+   - 系列: the series name as it appears in the videos' titles (step 1 matches new videos on it).
+   - 网站: `https://<project>.pages.dev`.
    - 密码: the site's password, read from `build/password.txt` by a script that writes it into the file without printing it; `public` for a public site.
-   - 网站文件夹: the absolute path of the site folder; add `（临时文件夹，会话删除后会消失）` when it is a temporary session folder.
-   - 最后更新: today's date (`YYYY-MM-DD`).
 3. **Keep it out of everything else**: never print its passwords in chat or logs, never copy the file or its rows into the notes, the site, a commit, an issue or any other file. The report names its path only.
 
 When a site's password or visibility changes (§ Later changes), update its row too.
 
 ### Later changes
 
-- Add a video to an existing site: write `lessons/<id>.md`, add its entry to `lessons.json` with Python's `json` module, then build and deploy (steps 4 and 7), and update the site's 最后更新 in `local/sites.md`.
+- Add a video to an existing site: write `lessons/<id>.md`, add its entry to `lessons.json` with Python's `json` module, then build and deploy (steps 4 and 7).
 - Edit a lesson: change `lessons/<id>.md`, then build and deploy (steps 4 and 7).
 - Change the password: rewrite `build/password.txt`, then build and deploy, and update the site's row in `local/sites.md`. The old password stops working, and devices that remembered it ask again.
 - Public ↔ private: set `"visibility"` in `site.json` (add `build/password.txt` when going private), then build and deploy, and update the site's row in `local/sites.md`.
