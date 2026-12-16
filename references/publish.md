@@ -10,7 +10,7 @@ To tell whether a series already has a site, first see whether `local/local.md` 
 
 Ask these in step 1, in the same AskUserQuestion call as the subtitle question, so the long work after it never stops to wait. Write them in Chinese and skip any the owner already answered.
 
-1. **Site name.** "网站地址用什么名字？" Offer 2–3 names made from the series: lowercase ASCII, digits and hyphens, at most 58 characters (pinyin or short English, such as `it-xuezi-notes`), the first marked 推荐. The owner can type their own through Other. The address becomes `https://<name>.pages.dev`.
+1. **Site name.** "网站地址用什么名字？" Offer 2–3 names made from the series: lowercase ASCII, digits and hyphens, at most 58 characters (pinyin or short English, such as `my-course-notes`), the first marked 推荐. The owner can type their own through Other. The address becomes `https://<name>.pages.dev`.
 2. **Visibility.** "网站公开还是私密？" Options: 私密，需要密码（推荐） / 公开，任何人都能看.
 
 When the answer is private, ask one more question right away, still before any long step: "密码设成什么？" Options: 随机生成一个（推荐） / the owner's own password, typed through Other.
