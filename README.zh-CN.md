@@ -52,7 +52,7 @@ pip install -U openai-whisper numpy Pillow
 用 git：
 
 ```bash
-git clone <本仓库地址> ~/.claude/skills/video-to-notes
+git clone https://github.com/Arshi117/video-to-notes.git ~/.claude/skills/video-to-notes
 ```
 
 以后在这个文件夹里运行 `git pull` 就能更新。也可以下载 ZIP 解压到那里。装好后重启 Claude Code。

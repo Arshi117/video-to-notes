@@ -52,7 +52,7 @@ Put this folder at `~/.claude/skills/video-to-notes` (on Windows: `C:\Users\<you
 With git:
 
 ```bash
-git clone <this repository's URL> ~/.claude/skills/video-to-notes
+git clone https://github.com/Arshi117/video-to-notes.git ~/.claude/skills/video-to-notes
 ```
 
 Update later with `git pull` inside that folder. Or download the ZIP and unzip it there. Restart Claude Code afterwards.
