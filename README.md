@@ -80,8 +80,8 @@ Put anything that only applies to your machine in a `local/` folder inside the s
 
 - `local/local.md`: series that already have a site of their own (where it is, how to name lessons, how to deploy), your own output folders, other house rules. The skill reads it first; for anything it does not mention, the defaults apply.
 - `local/corrections.json`: your growing list of words Whisper mishears. The skill starts from it and adds new ones.
-- `local/sites.md`: created by the skill. A three-column table of every notes site you published: series, address, password (`public` for a public site). When you run the skill on a new video, it compares the video's title and folder with the series names; if the video looks like part of a series you already published, it asks whether to add it to that site instead of making a new one.
-- `local/sites/<site name>/`: each site's source folder (plaintext notes and password), named after the site, so the skill finds it from the address. It survives the session and is never uploaded.
+- `local/sites.md`: created by the skill. A table of every notes site you published: series, address, password (`public` for a public site) and site folder (the site's source files, needed to add a video later). When you run the skill on a new video, it compares the video's title and folder with the series names; if the video looks like part of a series you already published, it asks whether to add it to that site instead of making a new one.
+- `local/sites/<site name>/`: where the skill puts each new site's source folder (plaintext notes and password). It survives the session and is never uploaded.
 
 `local/sites.md` and `local/sites/` hold plaintext passwords and notes, so they stay on your machine: the skill checks that git ignores them, never shows the passwords in chat and never copies them anywhere else.
 
