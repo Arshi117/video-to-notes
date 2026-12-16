@@ -90,6 +90,7 @@ When the answer is private, ask one more question right away, still before any l
    - 网站: `https://<project>.pages.dev`.
    - 密码: the site's password, read from `build/password.txt` by a script that writes it into the file without printing it; `public` for a public site.
    - 网站文件夹: the absolute path of the site folder (its plaintext lessons, `lessons.json` and password), which is needed to add a lesson later. When the folder is moved, update this cell.
+   - **Build the row from the file's own header, read in the same script that writes it**: the owner may have changed the columns since the session started, and a row written from memory lands one cell off (the address under 密码, the password under 网站文件夹). Map each value to its header name, fill an unknown column with `—`, then check that every table row has as many cells as the header.
 3. **Keep it out of everything else**: never print its passwords in chat or logs, never copy the file or its rows into the notes, the site, a commit, an issue or any other file. The report names its path only.
 
 When a site's password or visibility changes (§ Later changes), update its row too.
