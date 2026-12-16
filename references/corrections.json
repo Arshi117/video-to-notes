@@ -1,0 +1,13 @@
+{
+ "_note": "Misheard terms for make_srt.py. Copy this file to the scratchpad, grep each candidate in the new transcript before keeping it, and add your own. One list can serve a whole series. 'replace' is applied everywhere, in order (put longer phrases first); 'ranges' only applies inside a time window (seconds).",
+ "replace": [
+  ["Boss之病", "BOSS直聘"],
+  ["Sirco Server", "SQL Server"],
+  ["Massicle", "MySQL"],
+  ["前段", "前端"],
+  ["技术战", "技术栈"]
+ ],
+ "ranges": [
+  {"from": "英文", "to": "硬门", "start": 1795, "end": 4560, "_note": "example: only right inside this stretch of one video"}
+ ]
+}

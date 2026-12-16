@@ -1,0 +1,74 @@
+# Publishing the notes as a website
+
+The notes are delivered as a website, not as loose `.md` files or a claude.ai artifact: the site's `lessons/*.md` are the only copy of the notes, so there is one place to edit. Make a claude.ai artifact or a separate `_笔记.md` only when the owner asks for one.
+
+Each series (a course, a video series, a single talk) gets its own site, made from the skill's template (§ New site); a later video of the same series is added to that site (§ Later changes).
+
+To tell whether a series already has a site, look for a folder with a `site.json` next to its videos (`<video dir>/*-site/site.json`).
+
+## Questions for a new site
+
+Ask these in step 1, in the same AskUserQuestion call as the subtitle question, so the long work after it never stops to wait. Write them in Chinese and skip any the owner already answered.
+
+1. **Site name.** "网站地址用什么名字？" Offer 2–3 names made from the series: lowercase ASCII, digits and hyphens, at most 58 characters (pinyin or short English, such as `it-xuezi-notes`), the first marked 推荐. The owner can type their own through Other. The address becomes `https://<name>.pages.dev`.
+2. **Visibility.** "网站公开还是私密？" Options: 私密，需要密码（推荐） / 公开，任何人都能看.
+
+When the answer is private, ask one more question right away, still before any long step: "密码设成什么？" Options: 随机生成一个（推荐） / the owner's own password, typed through Other.
+
+- A random password is written to `build/password.txt` and never printed: the report says where the file is.
+- When the owner's own password is short or common (`123456`, a birthday, under 8 characters), say once in one line why it is weak. The page is public and only its content is encrypted, so anyone can download it and guess offline; such a password stops casual visitors and nothing more. Then use it: the choice is theirs.
+- A custom domain of their own (`notes.example.com`) is not set up here; they add it in the Cloudflare dashboard later.
+
+## New site
+
+`$K` is the skill folder, `$D` the site folder: `<folder holding the videos>/<project>-site/`.
+
+1. **Scaffold** (refuses a folder that already has a `site.json`):
+   ```bash
+   python -I "$K/scripts/new_site.py" "$D" --project <name> --title "<site title>" \
+     --sub "<讲者 · N 集 · 逐集整理>" --filter-hint "筛选，如 <two terms from the notes>" \
+     [--public | --password-file "$S/pw.txt"]
+   ```
+   For the owner's own password, write it to `$S/pw.txt` with a quoted heredoc (`cat > "$S/pw.txt" <<'EOF'`), pass `--password-file`, then delete `$S/pw.txt`. With neither flag, a random password is generated. `--start latest` opens the newest lesson (a course still running); the default `first` opens lesson 1 (a finished series).
+2. **Lessons**: one `lessons/<id>.md` per video, in the site format of [notes-format.md](notes-format.md).
+3. **`lessons.json`**: write it with Python's `json` module (`ensure_ascii=False, indent=2`), never by hand:
+   ```json
+   {"course": "<site title>", "grades": [
+     {"name": "第一部分 · 认清变化", "lessons": [
+       {"id": "e1", "no": "第 1 集", "title": "先做岗位证据表",
+        "subtitle": "招聘原文 · 三个问题 · 岗位证据表", "duration": "35:21",
+        "summary": "<the notes' one-line summary, without ** marks>", "file": "lessons/e1.md"}]}]}
+   ```
+   - `grades` are the groups in the left rail. A series of more than five videos gets groups of about three, each named by what that stretch does. A single video gets one group.
+   - `title`: the video's own title, shortened to its main claim (drop the part after ：or ？ when it only restates it).
+   - `subtitle`: 3–5 key terms of the episode joined by ` · `.
+   - `duration` from ffprobe (`m:ss` or `h:mm:ss`). Add `date` (`YYYY-MM-DD`) only when the recording has a real date, such as a lesson.
+4. **Build** from `$D`: `node build/build.mjs`. It stops with an error if a placeholder is unfilled, if the password does not decrypt what it just sealed, or if any lesson text appears in the clear in a private page.
+5. **Look once on localhost** (skip this step when no browser preview tool is available). The preview pane shows a local file as a `data:` snapshot, where the browser has no `crypto.subtle`, so a private page's gate can never unlock there. Serve `dist` with `python -I -m http.server <port> --bind 127.0.0.1 --directory "$D/dist"` through a `.claude/launch.json` entry and `preview_start`. For a public site, click two episodes. For a private one, the build's round trip has already proved the password, so seeing the gate is enough. Stop the server afterwards.
+6. **Create the Pages project, once.** Needs a Cloudflare account and a one-time `npx wrangler@4 login` by the owner; if wrangler is not logged in, stop and ask the owner to run it.
+   ```bash
+   export WRANGLER_HIDE_BANNER=true
+   npx --yes wrangler@4 pages project create <name> --production-branch main --force
+   ```
+   `--force` is needed here and only here: without it wrangler 4 hands the call to Workers, which fails for a static folder. Read the real address from the output: if the name was taken, Cloudflare may give a different subdomain.
+7. **Deploy** only `dist`, then verify:
+   ```bash
+   npx --yes wrangler@4 pages deploy dist --project-name <name> --branch main --commit-dirty=true
+   sha256sum dist/index.html
+   curl -s -H "Cache-Control: no-cache" "https://<name>.pages.dev/?v=$RANDOM" | sha256sum
+   ```
+   The two hashes must match; retry the curl a few times over a minute while the CDN catches up. A private site also serves a `robots.txt` that disallows everything.
+
+### Later changes
+
+- Add a video to an existing site: write `lessons/<id>.md`, add its entry to `lessons.json` with Python's `json` module, then build and deploy (steps 4 and 7).
+- Edit a lesson: change `lessons/<id>.md`, then build and deploy (steps 4 and 7).
+- Change the password: rewrite `build/password.txt`, then build and deploy. The old password stops working, and devices that remembered it ask again.
+- Public ↔ private: set `"visibility"` in `site.json` (add `build/password.txt` when going private), then build and deploy.
+- Title, line under it, search hint: `site.json`.
+
+## Never
+
+- Deploy a site folder itself: it holds the plaintext lessons and `build/password.txt`. Only `dist` goes out, and the site folder stays out of git repos and shared drives.
+- Type a site password into the live site, or print a password the owner did not choose themselves.
+- Pass `--force` to `pages deploy`.

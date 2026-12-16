@@ -1,0 +1,114 @@
+**English** | [简体中文](README.zh-CN.md)
+
+# video-to-notes
+
+A [Claude Code](https://claude.com/claude-code) skill that turns lecture, course or talk recordings into:
+
+- **Chinese subtitles**: a corrected `.srt`, and optionally a new video with soft or burned-in subtitles (the original is never changed);
+- **very detailed notes**, in time order, written by reading the video frame by frame against the transcript, so nothing said or shown is missed;
+- **a notes website** on Cloudflare Pages, public or password-protected, one site per series.
+
+It is made for videos you would otherwise rewatch: courses, technical talks, experience sharing. Each section of the notes carries its time range, so you can jump back to the exact moment in the video.
+
+## What the notes look like
+
+Each section has up to three blocks, so you always know whose words you are reading:
+
+- 🖥️ **On screen**: slides word for word, whiteboard drawings, typed code, web pages, demos;
+- 🎙️ **What the speaker said**: in order, with examples and numbers;
+- 🔍 **Explanations**: background, corrections and answers added by the note-taker (the AI), kept apart from the speaker's words.
+
+Every episode ends with a summary diagram, a glossary, a worked example, ready-to-use prompt templates and a self-check list.
+
+## How it works
+
+1. Probe the video and ask all questions up front (subtitled video? site name? public or private? password?), so the long work never stops to wait.
+2. Transcribe locally with Whisper (`large-v3-turbo`): on an NVIDIA GPU if there is one, otherwise on the CPU.
+3. Extract one frame per second, drop near-duplicates, and tile the rest into 2×2 contact sheets with timestamps.
+4. Read every sheet in order against the transcript; text on screen corrects words Whisper misheard.
+5. Build the subtitles (and the subtitled video if asked for).
+6. Write the notes, check them, build the site, deploy it and verify the live page.
+
+## Requirements
+
+| For | Needs |
+|---|---|
+| Running the skill | Claude Code |
+| Audio, frames, subtitles | [ffmpeg](https://ffmpeg.org/) (with `ffprobe`) on `PATH` |
+| Transcription | Python 3, `openai-whisper`, `torch`, `numpy`, `Pillow` |
+| Building the site | Node.js 18+ |
+| Publishing (optional) | A Cloudflare account; run `npx wrangler@4 login` once |
+
+```bash
+pip install -U openai-whisper numpy Pillow
+```
+
+**GPU or CPU.** With an NVIDIA GPU, install the CUDA build of PyTorch (see [pytorch.org](https://pytorch.org/get-started/locally/)); an RTX 4070 transcribes 3 hours of audio in about 10–15 minutes. Without one, the script falls back to the CPU automatically, which works but is slow (often slower than the video's own length). For a quick CPU run you can pick a smaller model with the `WHISPER_MODEL` environment variable, e.g. `WHISPER_MODEL=small`, at some cost in accuracy.
+
+## Install
+
+Put this folder at `~/.claude/skills/video-to-notes` (on Windows: `C:\Users\<you>\.claude\skills\video-to-notes`).
+
+With git:
+
+```bash
+git clone <this repository's URL> ~/.claude/skills/video-to-notes
+```
+
+Update later with `git pull` inside that folder. Or download the ZIP and unzip it there. Restart Claude Code afterwards.
+
+## Use
+
+The skill only runs when you call it:
+
+```
+/video-to-notes <video path, several paths, or a folder> [lesson id]
+```
+
+Examples:
+
+```
+/video-to-notes "D:\videos\lecture-01.mp4"
+/video-to-notes "D:\videos\my-series"
+```
+
+Claude asks its questions once at the start, then runs the whole pipeline. At the end it reports the site address, where the subtitle files and site folder are, and how to rebuild and redeploy after editing a lesson.
+
+## Token cost
+
+It uses **a lot** of tokens, mainly because:
+
+- **it looks at many images**: to catch slides and whiteboards, the model reads every contact sheet, and images cost far more than text. A 20-minute video means roughly 30–40 sheets; a 3-hour lecture means several hundred, adding up to hundreds of thousands of tokens;
+- it reads the full transcript next to the frames;
+- the notes are long by design (a 20-minute video gives over ten thousand Chinese characters);
+- there are many steps and tool calls.
+
+What it already does to save tokens: transcription runs locally (no tokens), near-duplicate frames are dropped, and four frames share one image.
+
+## Privacy and safety
+
+- Working files (audio, frames) go to Claude Code's scratchpad, not next to your videos.
+- Only the built `dist` folder is deployed. The site folder holds the plaintext notes and `build/password.txt`: keep it out of git repositories and shared drives.
+- A private site encrypts its content, but the page itself is public: a short password only stops casual visitors, because the page can be downloaded and guessed offline.
+- Names of students and accounts seen on screen are left out of the notes.
+
+## Folder layout
+
+```
+SKILL.md                 the skill's instructions for Claude
+references/              step details: pipeline, reading, notes format, publishing, corrections
+scripts/                 transcribe.py, minutes.py, frames.py, make_srt.py, new_site.py
+assets/site/             the notes-site template and its build script
+```
+
+`assets/site/build/vendor/marked.min.js` is [marked](https://github.com/markedjs/marked) (MIT license).
+
+## Contributing
+
+This skill is still being polished, and ideas are welcome:
+
+- try it on a course or video you need to rewatch, and open an Issue when something does not work well;
+- discuss the notes themselves: format, level of detail, what to keep or drop, what makes review easier;
+- suggest ways to **save tokens without losing quality**.
+
+Pull requests are welcome too.
