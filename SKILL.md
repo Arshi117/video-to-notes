@@ -17,6 +17,15 @@ Turn recordings into three things: Chinese subtitles (and new subtitled videos i
   - the notes: one `lessons/<id>.md` per video in the site folder, plus its entry in that site's `lessons.json`, built and deployed. There is no other copy of the notes (no `_笔记.md` beside the videos, no claude.ai artifact) unless the owner asks for one, so there is only one place to edit.
 - **Working files** (audio, frames, sheets, logs) go in the session scratchpad, never next to the videos.
 
+## Local config
+
+The owner's own setup lives in `local/` inside this skill folder, which git ignores, so the shared skill stays generic. Before step 1, check for it:
+
+- `local/local.md`: read it first when it exists. It can name series that already have a site of their own (where it lives, its project name, its `lessons.json` rules), output folders and file names for a series, and any other house rules. For a series it covers, its instructions replace the matching defaults in this skill and its references; everything it does not mention follows the defaults.
+- `local/corrections.json`: the owner's own misheard-terms list (same format as `references/corrections.json`); start from it instead of the example when it exists, and add the new terms you confirm to it at the end.
+
+No `local/` folder: run everything with the defaults. Never copy anything from `local/` into the shared files, a commit or the notes. `local.example/` shows the format.
+
 ## Flow
 
 Keep a task list with these steps. Each step's details are in the reference named; read it when you reach that step. With several videos, run each step for all of them before the next step (see pipeline.md, "Several videos").

@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# the owner's own config: never shared
+local/

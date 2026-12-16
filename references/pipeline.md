@@ -64,7 +64,7 @@ The crop above is the right-hand Discord chat column; change `crop=w:h:x:y` (fra
 
 ## 6. Subtitles
 
-Write the corrections you collected into `$S/corrections.json` (start from `references/corrections.json`), then:
+Write the corrections you collected into `$S/corrections.json` (start from `local/corrections.json` when it exists, else `references/corrections.json`), then:
 
 ```bash
 python scripts/make_srt.py "$S/segments.json" "$S/corrections.json" "<out dir>/<name>_中文字幕.srt"

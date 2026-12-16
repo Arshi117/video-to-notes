@@ -74,6 +74,19 @@ git clone https://github.com/Arshi117/video-to-notes.git ~/.claude/skills/video-
 
 Claude 会在开始时一次问完问题，然后跑完整个流程。最后它会告诉你网站地址、字幕文件和网站文件夹在哪，以及改了笔记之后怎么重新构建、重新部署。
 
+## 个人设置（可选）
+
+只对你自己电脑有用的设置，放在 skill 文件夹里的 `local/` 文件夹。git 会忽略它，所以 `git pull` 不会覆盖它，也不会被推送到 GitHub。
+
+```bash
+cp -r local.example local
+```
+
+- `local/local.md`：已经有自己网站的系列（网站在哪、课程编号怎么起、怎么部署）、你自己的输出文件夹、其他个人规则。skill 开始时先读它；没写到的地方按默认流程走。
+- `local/corrections.json`：你自己攒的 Whisper 听错词表，skill 会从它开始，并把新发现的词加进去。
+
+没有 `local/` 文件夹时，skill 直接按默认流程运行。
+
 ## 耗 token 吗
 
 **比较耗**，主要原因是：
@@ -97,6 +110,7 @@ Claude 会在开始时一次问完问题，然后跑完整个流程。最后它�
 ```
 SKILL.md                 给 Claude 的 skill 说明
 references/              各步骤细节：流程命令、读图方法、笔记格式、发布、纠错词表
+local.example/           个人设置 local/ 的模板（local/ 不会上传）
 scripts/                 transcribe.py、minutes.py、frames.py、make_srt.py、new_site.py
 assets/site/             笔记网站模板和构建脚本
 ```

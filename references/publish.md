@@ -4,7 +4,7 @@ The notes are delivered as a website, not as loose `.md` files or a claude.ai ar
 
 Each series (a course, a video series, a single talk) gets its own site, made from the skill's template (§ New site); a later video of the same series is added to that site (§ Later changes).
 
-To tell whether a series already has a site, look for a folder with a `site.json` next to its videos (`<video dir>/*-site/site.json`).
+To tell whether a series already has a site, first see whether `local/local.md` names one (follow its instructions for that site), then look for a folder with a `site.json` next to its videos (`<video dir>/*-site/site.json`).
 
 ## Questions for a new site
 

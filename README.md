@@ -74,6 +74,19 @@ Examples:
 
 Claude asks its questions once at the start, then runs the whole pipeline. At the end it reports the site address, where the subtitle files and site folder are, and how to rebuild and redeploy after editing a lesson.
 
+## Your own settings (optional)
+
+Put anything that only applies to your machine in a `local/` folder inside the skill folder. Git ignores it, so `git pull` never overwrites it and it is never pushed.
+
+```bash
+cp -r local.example local
+```
+
+- `local/local.md`: series that already have a site of their own (where it is, how to name lessons, how to deploy), your own output folders, other house rules. The skill reads it first; for anything it does not mention, the defaults apply.
+- `local/corrections.json`: your growing list of words Whisper mishears. The skill starts from it and adds new ones.
+
+Without a `local/` folder the skill simply uses its defaults.
+
 ## Token cost
 
 It uses **a lot** of tokens, mainly because:
@@ -97,6 +110,7 @@ What it already does to save tokens: transcription runs locally (no tokens), nea
 ```
 SKILL.md                 the skill's instructions for Claude
 references/              step details: pipeline, reading, notes format, publishing, corrections
+local.example/           template for your own local/ folder (git-ignored)
 scripts/                 transcribe.py, minutes.py, frames.py, make_srt.py, new_site.py
 assets/site/             the notes-site template and its build script
 ```
