@@ -1,7 +1,0 @@
-{
- "_note": "Your own misheard-terms list. Same format as references/corrections.json. The skill starts from this file when local/corrections.json exists and adds new terms to it.",
- "replace": [
-  ["探真", "探针"]
- ],
- "ranges": []
-}

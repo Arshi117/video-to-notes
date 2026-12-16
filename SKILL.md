@@ -24,7 +24,7 @@ The owner's own setup lives in `local/` inside this skill folder, which git igno
 - `local/local.md`: read it first when it exists. It can name series that already have a site of their own (where it lives, its project name, its `lessons.json` rules), output folders and file names for a series, and any other house rules. For a series it covers, its instructions replace the matching defaults in this skill and its references; everything it does not mention follows the defaults.
 - `local/corrections.json`: the owner's own misheard-terms list (same format as `references/corrections.json`); start from it instead of the example when it exists, and add the new terms you confirm to it at the end.
 
-No `local/` folder: run everything with the defaults. Never copy anything from `local/` into the shared files, a commit or the notes. `local.example/` shows the format.
+No `local/` folder: run everything with the defaults. Never copy anything from `local/` into the shared files, a commit or the notes.
 
 ## Flow
 

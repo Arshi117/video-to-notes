@@ -7,7 +7,5 @@
   ["前段", "前端"],
   ["技术战", "技术栈"]
  ],
- "ranges": [
-  {"from": "英文", "to": "硬门", "start": 1795, "end": 4560, "_note": "example: only right inside this stretch of one video"}
- ]
+ "ranges": []
 }
