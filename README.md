@@ -112,6 +112,11 @@ SKILL.md                 the skill's instructions for Claude
 references/              step details: pipeline, reading, notes format, publishing, corrections
 scripts/                 transcribe.py, minutes.py, frames.py, make_srt.py, new_site.py
 assets/site/             the notes-site template and its build script
+AGENTS.md                rules for agents that change the skill
+docs/                    maintainer docs: project profile, evidence rules, release checklist
+examples/                dry-run scenarios, scoring rubric, run-log template
+tools/validate.py        repository checks; run before every commit
+CHANGELOG.md, VERSION    what changed in each version, and why
 ```
 
 `assets/site/build/vendor/marked.min.js` is [marked](https://github.com/markedjs/marked) (MIT license).

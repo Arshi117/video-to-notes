@@ -112,6 +112,11 @@ SKILL.md                 给 Claude 的 skill 说明
 references/              各步骤细节：流程命令、读图方法、笔记格式、发布、纠错词表
 scripts/                 transcribe.py、minutes.py、frames.py、make_srt.py、new_site.py
 assets/site/             笔记网站模板和构建脚本
+AGENTS.md                给修改这个 skill 的 agent 的规则
+docs/                    维护文档：项目概况、证据规则、发布检查清单
+examples/                dry-run 场景、评分表、运行记录模板
+tools/validate.py        仓库检查脚本，每次提交前运行
+CHANGELOG.md、VERSION    每个版本改了什么、为什么改
 ```
 
 `assets/site/build/vendor/marked.min.js` 来自 [marked](https://github.com/markedjs/marked)（MIT 许可）。
