@@ -120,6 +120,42 @@ main { min-width: 0; }
 .block.expand .block-label { color: var(--accent); }
 .block > :first-child + * { margin-top: 4px; }
 
+/* ---------- figures: still diagrams and step-by-step animated ones ---------- */
+.notes figure { margin: 16px 0 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.notes figure svg, .notes figure img { display: block; width: 100%; height: auto; }
+.notes figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.notes .fig-scroll { overflow-x: auto; }
+.notes .fig-scroll > svg { min-width: 470px; }
+@media (max-width: 640px) { .notes figure { margin-left: -14px; margin-right: -14px; padding: 12px 10px; } }
+.notes figure svg text { font-family: var(--font-body); font-size: 15px; fill: var(--fg); }
+.notes figure svg .s { font-size: 13px; }
+.notes figure svg .b { font-weight: 700; }
+.notes figure svg .mono { font-family: var(--font-mono); font-size: 13px; }
+.notes figure svg .mut { fill: var(--muted); }
+.notes figure svg .acc { fill: var(--accent); }
+.notes figure svg .mid { text-anchor: middle; }
+.notes figure svg .box { fill: var(--note); stroke: var(--line); stroke-width: 1.5; }
+.notes figure svg .box-a { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.notes figure svg .ln { fill: none; stroke: var(--muted); stroke-width: 2; }
+.notes figure svg .ln-a { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.notes figure svg .dash { stroke-dasharray: 5 5; }
+.notes figure svg .dot { fill: var(--muted); }
+.notes figure svg .dot-a { fill: var(--accent); }
+.notes figure svg .ok { fill: none; stroke: #2e9e5b; stroke-width: 3; }
+.notes figure svg .no { fill: none; stroke: #d0483e; stroke-width: 3; }
+.notes figure svg .t-ok { fill: #2e9e5b; }
+.notes figure svg .t-no { fill: #d0483e; }
+.notes figure svg [data-s], .notes figure svg [data-move] { transition: opacity .45s ease, transform .7s ease; }
+.notes figure svg .off { opacity: 0; }
+.notes .fig-cap { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.notes .fig-cap li { grid-area: 1 / 1; margin: 0; font-size: 14px; line-height: 1.65; visibility: hidden; }
+.notes .fig-cap li.on { visibility: visible; }
+.fig-ctl { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.fig-ctl button { font: inherit; font-size: 13px; line-height: 1; min-width: 36px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.fig-ctl button:hover { border-color: var(--accent); }
+.fig-ctl span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+@media (prefers-reduced-motion: reduce) { .notes figure svg [data-s], .notes figure svg [data-move] { transition: none; } }
+
 /* ---------- knowledge point index ---------- */
 .index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; }
 .index-title { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
@@ -313,6 +349,11 @@ main { min-width: 0; }
       var w = document.createElement('div'); w.className = 'table-wrap';
       t.parentNode.insertBefore(w, t); w.appendChild(t);
     });
+    art.querySelectorAll('figure > svg').forEach(function (s) {
+      var w = document.createElement('div'); w.className = 'fig-scroll';
+      s.parentNode.insertBefore(w, s); w.appendChild(s);
+    });
+    art.querySelectorAll('figure.steps').forEach(setupSteps);
     // group the 讲师 / 画面 / 拓展 blocks
     var node = art.firstElementChild;
     while (node) {
@@ -350,6 +391,48 @@ main { min-width: 0; }
       hs.push({ el: h, no: no.replace(/附录\s*/, '附'), title: title.replace(time, '').trim() || title });
     });
     setIndex(hs);
+  }
+
+  // step-by-step figures: <figure class="steps" data-ms="2600"> holding an svg and <ol class="fig-cap">, one li per step.
+  // data-s="2" shows an element from step 2 on, "2-3" only in steps 2-3, "1,4" in the steps listed;
+  // data-move="0,0;120,0" gives its offset in each step (the last one holds).
+  function inStep(spec, n) {
+    return spec.split(',').some(function (p) {
+      var r = p.split('-');
+      return r.length > 1 ? n >= +r[0] && n <= +(r[1] || 99) : (spec.indexOf(',') < 0 ? n >= +p : n === +p);
+    });
+  }
+  function setupSteps(fig) {
+    var caps = fig.querySelectorAll('.fig-cap li'), total = caps.length;
+    if (!total) return;
+    var cur = 1, timer = null, seen = false, playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ctl = document.createElement('div');
+    ctl.className = 'fig-ctl';
+    ctl.innerHTML = '<button type="button" aria-label="上一步">‹</button><button type="button"></button><button type="button" aria-label="下一步">›</button><span></span>';
+    fig.appendChild(ctl);
+    var b = ctl.querySelectorAll('button'), count = ctl.querySelector('span');
+    function draw() {
+      fig.querySelectorAll('[data-s]').forEach(function (el) { el.classList.toggle('off', !inStep(el.getAttribute('data-s'), cur)); });
+      fig.querySelectorAll('[data-move]').forEach(function (el) {
+        var m = el.getAttribute('data-move').split(';'), xy = m[Math.min(cur, m.length) - 1].split(',');
+        el.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px)';
+      });
+      caps.forEach(function (c, i) { c.classList.toggle('on', i === cur - 1); });
+      count.textContent = cur + ' / ' + total;
+      b[1].textContent = playing ? '暂停' : '播放';
+    }
+    function go(d) { cur = (cur - 1 + d + total) % total + 1; draw(); }
+    function tick() {
+      clearInterval(timer); timer = null;
+      if (playing && seen) timer = setInterval(function () { if (!fig.isConnected) { clearInterval(timer); return; } go(1); }, +fig.dataset.ms || 2600);
+    }
+    b[0].addEventListener('click', function () { playing = false; go(-1); tick(); });
+    b[2].addEventListener('click', function () { playing = false; go(1); tick(); });
+    b[1].addEventListener('click', function () { playing = !playing; draw(); tick(); });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; tick(); }, { threshold: 0.35 }).observe(fig);
+    } else { seen = true; tick(); }
+    draw();
   }
 
   function setIndex(hs) {

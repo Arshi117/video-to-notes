@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 - 2026-12-19
+
+Figures in the 🔍 blocks, and a check that nothing is dropped silently (owner requests, from a real run on 2026-12-18). Figures: some ideas, such as a branch conflict or the order of tasks, are clearer drawn than described.
+
+- `references/figures.md`: when a figure helps, the markup for still and step-by-step figures, the drawing rules and the check.
+- Site template: styles for figures in light and dark, sideways scrolling on a phone, and a step player (autoplay while visible, pause, back and forward; no autoplay when the reader turned animation off).
+- `build.mjs` stops on a figure that is not closed, holds a blank line or has steps without captions, because Markdown then shows its source as text.
+- `references/notes-format.md`: how to write bold next to Chinese punctuation. The same run left 15 paragraphs with literal `**`.
+- Omission list (owner decision, 2026-12-19): `<video name>_省略清单.md` beside the `.srt` names what the notes leave out on purpose. In the same run two spoken remarks were dropped without a trace, and the owner found them, not the check: step 8 looked only at form, and "nothing skipped" spoke only of the frames. Step 8 now goes through the transcript minute by minute, and remarks that have nothing to do with the subject go on the list instead of into the notes.
+- Sites already made keep their old copy of the template: `references/publish.md` § Later changes.
+
 ## 0.2.0 - 2026-12-18
 
 Added a maintainer layer, so changes to the skill can be checked instead of judged by feel (owner decision, 2026-12-18).

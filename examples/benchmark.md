@@ -4,7 +4,7 @@ Score a run, or a forward test of a dry-run scenario, from 0 to 2 on each criter
 
 ## Criteria
 
-1. **Completeness**: every stretch of the video has a section; nothing said or shown is missing (spot-check three random minutes against the video).
+1. **Completeness**: every stretch of the video has a section; nothing said or shown is missing from both the notes and the omission list (spot-check three random minutes against the video).
 2. **Fidelity**: slides, typed lines and chat are quoted word for word; claims come from the frames or the transcript.
 3. **Source marking**: 🖥️ and 🎙️ hold only what was shown or said; additions are in 🔍 or the appendices.
 4. **Term accuracy**: misheard terms are corrected from the screen; no product or course name left as Whisper heard it.

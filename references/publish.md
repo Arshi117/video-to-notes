@@ -61,7 +61,8 @@ When the answer is private, ask one more question right away, still before any l
    - Check, and fix the page before deploying if any fails:
      - **Short window** (`resize_window` 1300×480): scroll with the mouse over the lesson list on the left until the last lesson is fully visible. A sticky column that cannot scroll hides every lesson below the window, which is easy to miss in a tall window with few lessons. Do the same over the 本课知识点 list on the right.
      - **Phone** (`resize_window` preset mobile): the lessons sit in a row of tabs that scrolls sideways, and the 本课知识点 button opens the list.
-     - **Content**: click two lessons; headings, tables and code blocks render.
+     - **Content**: click two lessons; headings, tables and code blocks render, and no literal `**` is left in the text.
+     - **Figures**: look at each one, and at each step of the step-by-step ones, as in [figures.md](figures.md) § Check.
    - Afterwards reset the size (preset desktop), stop the server, and delete `$S/site-preview`: it holds the lessons unencrypted.
 6. **Create the Pages project, once.** Needs a Cloudflare account and a one-time `npx wrangler@4 login` by the owner; if wrangler is not logged in, stop and ask the owner to run it.
    ```bash

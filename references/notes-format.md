@@ -31,7 +31,9 @@ No `#` title and no info block: the first line is the first section.
 - Each of the three markers starts its own paragraph, followed by its bold label. The site turns them into styled blocks (🖥️ dashed border, 🎙️ plain, 🔍 tinted) and uses the bold text as the block's label. Leave a block out when there is nothing for it (speech with no screen change has no 🖥️).
 - 🖥️ quotes what appears on screen word for word. Text typed live in an editor or terminal goes in bold quotes, in the order it was typed. A typo on screen is quoted as typed, with the right word after it ("保修"，应为"报修").
 - Q&A: each chat question in 🖥️ (word for word, author 学员), the answer in 🎙️.
-- A tangent that is neither politics nor profanity gets one short section ("闲聊与彩蛋") rather than being dropped.
+- A tangent that teaches something (the speaker's own projects, tools, how they work, a story with a point) gets one short section ("闲聊与彩蛋"). One that has nothing to do with the subject goes on the omission list instead.
+- A 🔍 block can hold a figure, still or step-by-step, when a picture explains it better than text: [figures.md](figures.md).
+- Bold next to Chinese punctuation: `**` closes only when the character inside it is not punctuation, or a space or punctuation follows. Write `**不要**。接着…`, not `**不要。**接着…`; when the punctuation must be bold, use `<strong>…</strong>`.
 - Cross-reference other sections as §N; fix every §N once all sections exist.
 
 ## Opinions and sensitive remarks
@@ -39,6 +41,33 @@ No `#` title and no info block: the first line is the first section.
 - Leave out political tangents, profanity, private remarks about students, and remarks that run down a group of people (by school, degree or region); keep the practical point made next to them.
 - A strong opinion stays, attributed: "讲者认为……", not stated as fact. Criticism of a policy or an institution is kept to its claim, in neutral words.
 - Where the speaker gets a fact or an attribution wrong, the 🎙️ block keeps what he said and the 🔍 block gives the correction.
+
+## Omission list
+
+A separate file, `<video name>_省略清单.md`, beside the `.srt`: what the notes leave out on purpose, so the owner can check the choice and find the moment in the video. Write it while going through the minutes file in step 8 of `SKILL.md`, not from memory.
+
+```markdown
+# 省略清单：<视频标题>
+
+## 和知识无关
+
+| 时间 | 大意 | 为什么不写 |
+|---|---|---|
+| 0:08:30 | 夸学员整理的笔记很厉害 | 夸奖 |
+
+## 不适合写进笔记
+
+| 时间 | 类别 |
+|---|---|
+| 1:02 | 政治话题 |
+```
+
+- **和知识无关**: equipment trouble, timetable, small talk, praise, jokes, sales talk. One line each, neighbouring ones merged; take the time from the `.srt`.
+- **不适合写进笔记**: what § Opinions and sensitive remarks leaves out. Give the time and the kind only, never the content, a name or a private detail.
+- In doubt whether a remark belongs to the subject: it goes in the notes. Reasons, examples, advice on how to learn or work, and answers to a question always do.
+- Anything the pass finds that does belong to the subject is added to its section, not to the list.
+- Nothing left out: write the file anyway, saying so.
+- The list is for the owner: it never goes into the site folder, the site or a repository.
 
 ## End of the notes
 

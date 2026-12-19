@@ -34,6 +34,21 @@ for (const g of manifest.grades) for (const l of g.lessons) {
   if (l.file) files[l.file] = readFileSync(join(root, l.file), 'utf8');
 }
 
+// ---- figures ----
+// a blank line ends an HTML block in Markdown, so a figure holding one falls apart on the page
+for (const [name, text] of Object.entries(files)) {
+  if (name === 'lessons.json') continue;
+  const body = text.replace(/\r\n/g, '\n').replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, (m) => m.replace(/[^\n]/g, ' '));
+  const at = (i) => name + ':' + body.slice(0, i).split('\n').length;
+  for (const m of body.matchAll(/^<figure\b/gm)) {
+    const end = body.indexOf('</figure>', m.index);
+    const fig = end < 0 ? '' : body.slice(m.index, end);
+    if (!fig || fig.indexOf('<figure', 1) > 0) throw new Error('build: figure without </figure> at ' + at(m.index));
+    if (/\n[ \t]*\n/.test(fig)) throw new Error('build: blank line inside the figure at ' + at(m.index));
+    if (/^<figure[^>]*class="steps"/.test(fig) && !/<ol class="fig-cap">\s*<li>/.test(fig)) throw new Error('build: step-by-step figure without captions at ' + at(m.index));
+  }
+}
+
 // ---- page template ----
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let page = readFileSync(join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');

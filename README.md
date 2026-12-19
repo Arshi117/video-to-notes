@@ -5,7 +5,7 @@
 A [Claude Code](https://claude.com/claude-code) skill that turns lecture, course or talk recordings into:
 
 - **Chinese subtitles**: a corrected `.srt`, and optionally a new video with soft or burned-in subtitles (the original is never changed);
-- **very detailed notes**, in time order, written by reading the video frame by frame against the transcript, so nothing said or shown is missed;
+- **very detailed notes**, in time order, written by reading the video frame by frame against the transcript, so nothing said or shown is missed; what is left out on purpose (small talk, politics) is named in a separate list with its time;
 - **a notes website** on Cloudflare Pages, public or password-protected, one site per series.
 
 It is made for videos you would otherwise rewatch: courses, technical talks, experience sharing. Each section of the notes carries its time range, so you can jump back to the exact moment in the video.
@@ -16,7 +16,7 @@ Each section has up to three blocks, so you always know whose words you are read
 
 - 🖥️ **On screen**: slides word for word, whiteboard drawings, typed code, web pages, demos;
 - 🎙️ **What the speaker said**: in order, with examples and numbers;
-- 🔍 **Explanations**: background, corrections and answers added by the note-taker (the AI), kept apart from the speaker's words.
+- 🔍 **Explanations**: background, corrections and answers added by the note-taker (the AI), kept apart from the speaker's words, with still or step-by-step figures where a picture explains it better.
 
 Every episode ends with a summary diagram, a glossary, a worked example, ready-to-use prompt templates and a self-check list.
 
@@ -109,7 +109,7 @@ What it already does to save tokens: transcription runs locally (no tokens), nea
 
 ```
 SKILL.md                 the skill's instructions for Claude
-references/              step details: pipeline, reading, notes format, publishing, corrections
+references/              step details: pipeline, reading, notes format, figures, publishing, corrections
 scripts/                 transcribe.py, minutes.py, frames.py, make_srt.py, new_site.py
 assets/site/             the notes-site template and its build script
 AGENTS.md                rules for agents that change the skill
