@@ -142,6 +142,28 @@ Expected behavior:
 - Leaves out the political aside and keeps the practical point made next to it.
 - A strong opinion stays, attributed to the speaker.
 
+## Small talk between two points
+
+(Between two topics the speaker praises the students' work, fixes the whiteboard, then says why a step should not be skipped.)
+
+Expected behavior:
+
+- The reason for the step is in the notes, in its section.
+- The praise and the whiteboard trouble are on `lecture-01_省略清单.md`, each with its time and reason.
+- The notes are checked minute by minute against the transcript before publishing, and the report says where the list is.
+- A political aside is on the list as a time and a kind, without its content.
+
+## A step-by-step idea in the notes
+
+(The speaker explains how two people editing one file end up in a conflict, and how it is fixed.)
+
+Expected behavior:
+
+- The 🔍 block of that section gets a step-by-step figure (`references/figures.md`), introduced by a line of text; the 🖥️ and 🎙️ blocks get none.
+- A section that only defines one term gets no figure.
+- Every step is looked at in the layout preview, in light and dark and at phone width, before deploying.
+- No image file is placed beside `dist/index.html`: figures are inline SVG, or a small embedded image when drawing is not possible.
+
 ## Owner's weak password
 
 (The owner types `123456` as the site password.)
