@@ -10,6 +10,8 @@
 
 适合那些本来需要反复观看的视频：课程录播、技术讲座、经验分享。笔记每一节都标了时间段，需要时可以直接跳回视频的对应位置。
 
+> **这是为 Claude Code 写的 skill。** 目前只在 Claude Code 上用过，Codex、Gemini CLI 等其他 agent 都没有测试过；有些步骤用的是 Claude Code 自带的工具，换个平台不一定能照常运行。
+
 ## 笔记长什么样
 
 每一节最多三块，读的时候分得清是谁说的：
@@ -47,7 +49,26 @@ pip install -U openai-whisper numpy Pillow
 
 ## 安装
 
-把这个文件夹放到 `~/.claude/skills/video-to-notes`（Windows 上是 `C:\Users\<你的用户名>\.claude\skills\video-to-notes`）。
+### 自动安装（推荐）
+
+把下面这段 prompt 复制到 Claude Code 里，Claude 会帮你装好 skill 和它需要的东西：
+
+```text
+请帮我安装 video-to-notes 这个 skill，仓库地址：https://github.com/Arshi117/video-to-notes
+
+1. 用 git clone 把它放到 ~/.claude/skills/video-to-notes（Windows 上是我的用户文件夹下的 .claude\skills\video-to-notes）。如果这个文件夹已经存在，而且就是这个仓库，就改用 git pull 更新；如果是别的内容，先停下来问我。不要删除或覆盖里面的 local/ 文件夹。
+2. 阅读它的 README.zh-CN.md 里的"环境要求"，检查这台电脑上已经有哪些：ffmpeg 和 ffprobe、Python 3、openai-whisper、torch、numpy、Pillow、Node.js 18 及以上。
+3. 告诉我还缺什么、打算怎么装，等我同意之后再安装。如果我有 NVIDIA 显卡，请按 pytorch.org 给出的命令安装 CUDA 版 PyTorch。
+4. 检查安装结果：SKILL.md 在正确的位置，ffmpeg、ffprobe 和 node 能运行，Python 能导入 whisper、torch、numpy 和 PIL，并告诉我 torch 能不能用上显卡。
+5. 不要替我登录 Cloudflare。告诉我：发布笔记网站需要 Cloudflare 账号，并且要由我自己运行一次 `npx wrangler@4 login`。
+6. 最后简单总结：装了什么、还缺什么、提醒我重启 Claude Code，以及怎么使用这个 skill。
+```
+
+以后想更新，把同一段 prompt 再发一次就行。
+
+### 手动安装
+
+先装好[环境要求](#环境要求)里列出的东西，再把这个文件夹放到 `~/.claude/skills/video-to-notes`（Windows 上是 `C:\Users\<你的用户名>\.claude\skills\video-to-notes`）。
 
 用 git：
 
