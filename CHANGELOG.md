@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-12-29
+
+- `README.md` and `README.zh-CN.md` say that the skill is built for Claude Code and has not been tested on other agents, such as Codex or Gemini CLI (owner decision, 2026-12-29).
+- Install section: an automatic install comes first, a prompt to paste into Claude Code that clones or updates the skill, checks the requirements, asks before installing anything and leaves the Cloudflare login to the user. The manual steps follow it (owner request, 2026-12-29).
+
 ## 0.3.0 - 2026-12-19
 
 Figures in the 🔍 blocks, and a check that nothing is dropped silently (owner requests, from a real run on 2026-12-18). Figures: some ideas, such as a branch conflict or the order of tasks, are clearer drawn than described.

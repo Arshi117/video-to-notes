@@ -10,6 +10,8 @@ A [Claude Code](https://claude.com/claude-code) skill that turns lecture, course
 
 It is made for videos you would otherwise rewatch: courses, technical talks, experience sharing. Each section of the notes carries its time range, so you can jump back to the exact moment in the video.
 
+> **Built for Claude Code.** It has only been used there. Other agents, such as Codex or Gemini CLI, have not been tested, and some steps use Claude Code's own tools, so they may not work as written.
+
 ## What the notes look like
 
 Each section has up to three blocks, so you always know whose words you are reading:
@@ -47,7 +49,26 @@ pip install -U openai-whisper numpy Pillow
 
 ## Install
 
-Put this folder at `~/.claude/skills/video-to-notes` (on Windows: `C:\Users\<you>\.claude\skills\video-to-notes`).
+### Automatic (recommended)
+
+Copy this prompt into Claude Code, and Claude installs the skill and what it needs:
+
+```text
+Install the video-to-notes skill for me from https://github.com/Arshi117/video-to-notes
+
+1. Put it at ~/.claude/skills/video-to-notes (on Windows: .claude\skills\video-to-notes in my user folder) with git clone. If that folder already exists and is this repository, update it with git pull instead; if it is anything else, stop and ask me. Never delete or overwrite its local/ folder.
+2. Read the Requirements section of its README.md and check what this computer already has: ffmpeg and ffprobe, Python 3, openai-whisper, torch, numpy, Pillow, Node.js 18+.
+3. Show me what is missing and how you would install it, and wait for my yes before installing anything. If I have an NVIDIA GPU, use the CUDA build of PyTorch, with the command from pytorch.org.
+4. Check the result: SKILL.md is in place, ffmpeg, ffprobe and node run, Python can import whisper, torch, numpy and PIL, and tell me whether torch can use the GPU.
+5. Do not log in to Cloudflare for me. Tell me that publishing a notes website needs a Cloudflare account and that I run `npx wrangler@4 login` once myself.
+6. Finish with a short summary: what you installed, what is still missing, that I should restart Claude Code, and how to run the skill.
+```
+
+To update later, paste the same prompt again.
+
+### Manual
+
+Install what [Requirements](#requirements) lists, then put this folder at `~/.claude/skills/video-to-notes` (on Windows: `C:\Users\<you>\.claude\skills\video-to-notes`).
 
 With git:
 
